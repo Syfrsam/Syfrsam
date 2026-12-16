@@ -1,0 +1,46 @@
+<svg width="880" height="224" viewBox="0 0 880 224" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Syafri Samsudin, UI/UX Designer and Creative Developer">
+  <defs>
+    <clipPath id="card-clip-light">
+      <rect x="1" y="1" width="878" height="222" rx="13.5" />
+    </clipPath>
+    <linearGradient id="beam-light" x1="620" y1="-20" x2="860" y2="230" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#b5ff6d" stop-opacity="0.34" />
+      <stop offset="50%" stop-color="#b5ff6d" stop-opacity="0.10" />
+      <stop offset="100%" stop-color="#fafafa" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="beam-soft-light" x1="480" y1="0" x2="720" y2="224" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#b5ff6d" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#fafafa" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+
+  <!-- Card Surface -->
+  <rect x="0.5" y="0.5" width="879" height="223" rx="14" fill="#fafafa" stroke="#e4e4e7" />
+
+  <!-- Subtle diagonal light beam -->
+  <g clip-path="url(#card-clip-light)">
+    <polygon points="590,0 880,0 880,224 470,224" fill="url(#beam-light)" />
+    <polygon points="460,0 590,0 470,224 340,224" fill="url(#beam-soft-light)" />
+  </g>
+
+  <!-- Top Metadata Bar -->
+  <circle cx="48" cy="40" r="4" fill="#65a30d" />
+  <text x="62" y="44" fill="#52525b" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="600" letter-spacing="1.4">AVAILABLE FOR PROJECTS</text>
+  <text x="836" y="44" text-anchor="end" fill="#52525b" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" letter-spacing="0.8">KUDUS, INDONESIA  /  UTC+7</text>
+
+  <!-- Top Divider -->
+  <line x1="44" y1="64" x2="836" y2="64" stroke="#e4e4e7" stroke-width="1" />
+
+  <!-- Main Identity -->
+  <text x="44" y="122" fill="#09090b" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="42" font-weight="700" letter-spacing="-1.2">Syafri Samsudin<tspan fill="#65a30d">.</tspan></text>
+  <text x="44" y="152" fill="#52525b" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="400">UI/UX Designer &amp; Creative Developer</text>
+
+  <!-- Signature 4-point star motif + URL -->
+  <path d="M828 96 L830.5 103.5 L838 106 L830.5 108.5 L828 116 L825.5 108.5 L818 106 L825.5 103.5 Z" fill="#65a30d" />
+  <text x="836" y="152" text-anchor="end" fill="#3f6212" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="600">syfrsam-portfolio.vercel.app</text>
+
+  <!-- Bottom Divider & Meta Strip -->
+  <line x1="44" y1="174" x2="836" y2="174" stroke="#e4e4e7" stroke-width="1" />
+  <text x="44" y="198" fill="#52525b" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" letter-spacing="0.3">Figma  /  Next.js  /  React  /  TypeScript  /  Laravel  /  Supabase  /  Python</text>
+  <text x="836" y="198" text-anchor="end" fill="#52525b" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5">@Syfrsam</text>
+</svg>

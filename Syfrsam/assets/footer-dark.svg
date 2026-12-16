@@ -1,0 +1,9 @@
+<svg width="880" height="72" viewBox="0 0 880 72" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Open to full-time roles and freelance projects. Contact syafrisamm@gmail.com">
+  <rect x="0.5" y="0.5" width="879" height="71" rx="12" fill="#09090b" stroke="#27272a" />
+
+  <circle cx="32" cy="36" r="4" fill="#b5ff6d" />
+  <text x="48" y="40" fill="#fafafa" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="500">Open to full-time roles and freelance projects.</text>
+
+  <rect x="652" y="18" width="202" height="36" rx="8" fill="#b5ff6d" />
+  <text x="753" y="40" text-anchor="middle" fill="#18181b" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700">syafrisamm@gmail.com</text>
+</svg>
