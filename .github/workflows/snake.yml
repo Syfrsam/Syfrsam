@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: "0 0 * * *"
   workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/snake.yml"
 
 permissions:
   contents: write
@@ -17,8 +22,8 @@ jobs:
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
-            dist/github-contribution-grid-snake.svg?color_snake=65a30d
-            dist/github-contribution-grid-snake-dark.svg?palette=github-dark&color_snake=b5ff6d
+            dist/github-contribution-grid-snake.svg?palette=github-light&color_snake=#3f6212&color_dots=#ebedf0,#d9f99d,#a3e635,#65a30d,#3f6212
+            dist/github-contribution-grid-snake-dark.svg?palette=github-dark&color_snake=#b5ff6d&color_dots=#161b22,#1f2d16,#334e1f,#4d7c0f,#84cc16
 
       - name: Push to output branch
         uses: crazy-max/ghaction-github-pages@v4

@@ -43,9 +43,9 @@ UI/UX case studies including Snappoint Photobox, Travel Kudus, SIPANDU Desa Ngem
 ### Stack
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=figma,ts,js,react,nextjs,tailwind,php,laravel,supabase,python,postgres,git&theme=dark&perline=12" />
-  <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=figma,ts,js,react,nextjs,tailwind,php,laravel,supabase,python,postgres,git&theme=light&perline=12" />
-  <img alt="Figma, TypeScript, JavaScript, React, Next.js, Tailwind CSS, PHP, Laravel, Supabase, Python, PostgreSQL, Git" src="https://skillicons.dev/icons?i=figma,ts,js,react,nextjs,tailwind,php,laravel,supabase,python,postgres,git&theme=dark&perline=12" />
+  <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=figma%2Cts%2Cjs%2Creact%2Cnextjs%2Ctailwind%2Cphp%2Claravel%2Csupabase%2Cpython%2Cpostgres%2Cgit&theme=dark&perline=12" />
+  <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=figma%2Cts%2Cjs%2Creact%2Cnextjs%2Ctailwind%2Cphp%2Claravel%2Csupabase%2Cpython%2Cpostgres%2Cgit&theme=light&perline=12" />
+  <img alt="Figma, TypeScript, JavaScript, React, Next.js, Tailwind CSS, PHP, Laravel, Supabase, Python, PostgreSQL, Git" src="https://skillicons.dev/icons?i=figma%2Cts%2Cjs%2Creact%2Cnextjs%2Ctailwind%2Cphp%2Claravel%2Csupabase%2Cpython%2Cpostgres%2Cgit&theme=dark&perline=12" />
 </picture>
 
 ### Activity
