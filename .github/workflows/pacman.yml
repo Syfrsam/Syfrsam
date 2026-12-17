@@ -1,4 +1,4 @@
-name: Generate Pac-Man Contribution Graph
+name: Generate Profile SVGs
 
 on:
   schedule:
@@ -9,6 +9,7 @@ on:
       - main
     paths:
       - ".github/workflows/pacman.yml"
+      - ".github/scripts/build-cards.mjs"
 
 permissions:
   contents: write
@@ -18,12 +19,23 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
       - name: Generate Pac-Man contribution graph SVGs
         uses: abozanona/pacman-contribution-graph@main
         with:
           github_user_name: ${{ github.repository_owner }}
           games: "pacman"
           hide_month_labels: "false"
+
+      - name: Generate Plus Jakarta Sans stats cards
+        run: node .github/scripts/build-cards.mjs
 
       - name: Push SVGs to output branch
         uses: crazy-max/ghaction-github-pages@v4

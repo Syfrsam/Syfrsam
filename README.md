@@ -28,15 +28,15 @@ UI/UX designer and full-stack web developer based in Kudus, Indonesia. Selected 
 
 <p>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://streak-stats.demolab.com?user=Syfrsam&background=09090b&border=27272a&stroke=27272a&ring=b5ff6d&fire=b5ff6d&currStreakLabel=b5ff6d&sideLabels=a1a1aa&currStreakNum=fafafa&sideNums=fafafa&dates=94949e&border_radius=10" />
-    <source media="(prefers-color-scheme: light)" srcset="https://streak-stats.demolab.com?user=Syfrsam&background=fafafa&border=e4e4e7&stroke=e4e4e7&ring=65a30d&fire=65a30d&currStreakLabel=3f6212&sideLabels=52525b&currStreakNum=09090b&sideNums=09090b&dates=52525b&border_radius=10" />
-    <img alt="Syfrsam Contribution Streak" src="https://streak-stats.demolab.com?user=Syfrsam&background=09090b&border=27272a&stroke=27272a&ring=b5ff6d&fire=b5ff6d&currStreakLabel=b5ff6d&sideLabels=a1a1aa&currStreakNum=fafafa&sideNums=fafafa&dates=94949e&border_radius=10" height="172" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Syfrsam/Syfrsam/output/streak-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Syfrsam/Syfrsam/output/streak-light.svg" />
+    <img alt="Syfrsam Contribution Streak" src="https://raw.githubusercontent.com/Syfrsam/Syfrsam/output/streak-dark.svg" height="172" />
   </picture>
   &nbsp;
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api/top-langs/?username=Syfrsam&layout=compact&bg_color=09090b&border_color=27272a&title_color=b5ff6d&text_color=fafafa&border_radius=10" />
-    <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats.vercel.app/api/top-langs/?username=Syfrsam&layout=compact&bg_color=fafafa&border_color=e4e4e7&title_color=3f6212&text_color=09090b&border_radius=10" />
-    <img alt="Syfrsam Top Languages" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Syfrsam&layout=compact&bg_color=09090b&border_color=27272a&title_color=b5ff6d&text_color=fafafa&border_radius=10" height="172" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Syfrsam/Syfrsam/output/langs-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Syfrsam/Syfrsam/output/langs-light.svg" />
+    <img alt="Syfrsam Top Languages" src="https://raw.githubusercontent.com/Syfrsam/Syfrsam/output/langs-dark.svg" height="172" />
   </picture>
 </p>
 
