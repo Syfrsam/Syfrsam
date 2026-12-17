@@ -28,22 +28,22 @@ UI/UX designer and full-stack web developer based in Kudus, Indonesia. Selected 
 
 <p>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Syfrsam/Syfrsam/output/streak-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Syfrsam/Syfrsam/output/streak-light.svg" />
-    <img alt="Syfrsam Contribution Streak" src="https://raw.githubusercontent.com/Syfrsam/Syfrsam/output/streak-dark.svg" height="172" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Syfrsam/Syfrsam/output/streak-dark.svg?v=2" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Syfrsam/Syfrsam/output/streak-light.svg?v=2" />
+    <img alt="Syfrsam Contribution Streak" src="https://raw.githubusercontent.com/Syfrsam/Syfrsam/output/streak-dark.svg?v=2" height="172" />
   </picture>
   &nbsp;
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Syfrsam/Syfrsam/output/langs-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Syfrsam/Syfrsam/output/langs-light.svg" />
-    <img alt="Syfrsam Top Languages" src="https://raw.githubusercontent.com/Syfrsam/Syfrsam/output/langs-dark.svg" height="172" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Syfrsam/Syfrsam/output/langs-dark.svg?v=2" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Syfrsam/Syfrsam/output/langs-light.svg?v=2" />
+    <img alt="Syfrsam Top Languages" src="https://raw.githubusercontent.com/Syfrsam/Syfrsam/output/langs-dark.svg?v=2" height="172" />
   </picture>
 </p>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Syfrsam/Syfrsam/output/pacman-contribution-graph-dark.svg?v=2" />
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Syfrsam/Syfrsam/output/pacman-contribution-graph.svg?v=2" />
-  <img alt="Pac-Man contribution graph" src="https://raw.githubusercontent.com/Syfrsam/Syfrsam/output/pacman-contribution-graph-dark.svg?v=2" width="100%" />
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Syfrsam/Syfrsam/output/pacman-contribution-graph-dark.svg?v=3" />
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Syfrsam/Syfrsam/output/pacman-contribution-graph.svg?v=3" />
+  <img alt="Pac-Man contribution graph" src="https://raw.githubusercontent.com/Syfrsam/Syfrsam/output/pacman-contribution-graph-dark.svg?v=3" width="100%" />
 </picture>
 
 <br />
