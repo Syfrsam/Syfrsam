@@ -14,7 +14,7 @@
   <a href="mailto:syafrisamm@gmail.com">syafrisamm@gmail.com</a>
 </p>
 
-UI/UX designer and full-stack web developer based in Kudus, Indonesia. Selected work and case studies are available on [syfrsam-portfolio.vercel.app](https://syfrsam-portfolio.vercel.app/).
+Hey, I'm Syafri from Kudus. Mostly designing interfaces in Figma and building web apps with React, Next.js, and Laravel. More of my stuff lives on [syfrsam-portfolio.vercel.app](https://syfrsam-portfolio.vercel.app/).
 
 ### Stack
 
