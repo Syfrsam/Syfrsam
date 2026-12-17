@@ -14,31 +14,7 @@
   <a href="mailto:syafrisamm@gmail.com">syafrisamm@gmail.com</a>
 </p>
 
-Informatics Engineering graduate from Universitas Muria Kudus working across UI/UX design and full-stack web development. Most of my recent work sits between Figma prototypes, Next.js and React frontends, and Laravel or Supabase backends.
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/focus-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/focus-light.svg" />
-  <img alt="Focus areas: UI/UX and Product Design, Full-Stack Web Apps, Data and Applied AI" src="./assets/focus-dark.svg" width="100%" />
-</picture>
-
-### Selected Work
-
-| Project | Scope | Stack | Links |
-| :--- | :--- | :--- | :--- |
-| **Klikusnap Photobooth** | Landing page, POS, booth UI, admin dashboard, and order tracking | Next.js, React, TypeScript, Supabase, GSAP, Three.js | [Live](https://klikusnap-web.vercel.app/) |
-| **Enterprise HRIS Portal** | Employee portal and REST API with GPS geofencing, 2-step approvals, and payroll | React, TypeScript, Tailwind CSS, Laravel, Sanctum | [Frontend](https://github.com/Syfrsam/hris-frontend) · [Backend](https://github.com/Syfrsam/hris-backend) |
-| **Sentimen AI** | Indonesian NLP and SVM sentiment analysis web app trained on 40,000+ records (thesis) | Python, Flask, Tailwind CSS | [Details](https://syfrsam-portfolio.vercel.app/project/sentimenai) |
-| **Socialook Dashboard** | Order management admin panel for PT. Cipta Edukasi Nesia | Laravel, Filament, WordPress | [Repo](https://github.com/Syfrsam/dashboard-socialook) |
-
-UI/UX case studies including Snappoint Photobox, Travel Kudus, SIPANDU Desa Ngemplak, and Virelexia are documented on [syfrsam-portfolio.vercel.app](https://syfrsam-portfolio.vercel.app/) and [Behance](https://behance.net/syfrsamm).
-
-### Recognition & Credentials
-
-- `2026` &nbsp; Google UX Design Professional Certificate (7 courses)
-- `2025` &nbsp; BNSP Certified Digital Marketing · Dicoding Web Programming
-- `2024` &nbsp; Bank Indonesia Scholarship Awardee
-- `2023` &nbsp; National Finalist, LO-KREATIF Mobile App · PKM-KC Kemendikbudristek RI Funded
+UI/UX designer and full-stack web developer based in Kudus, Indonesia. Selected work and case studies are available on [syfrsam-portfolio.vercel.app](https://syfrsam-portfolio.vercel.app/).
 
 ### Stack
 
