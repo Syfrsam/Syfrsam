@@ -40,6 +40,14 @@ Hey, I'm Syafri from Kudus. Mostly designing interfaces in Figma and building we
   </picture>
 </p>
 
+<a href="https://wakatime.com/@ebf012c7-8b44-47b7-ae1f-c0228ec71f9d">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Syfrsam/Syfrsam/output/wakatime-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Syfrsam/Syfrsam/output/wakatime-light.svg" />
+    <img alt="Weekly Coding Activity via WakaTime" src="https://raw.githubusercontent.com/Syfrsam/Syfrsam/output/wakatime-dark.svg" width="100%" />
+  </picture>
+</a>
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Syfrsam/Syfrsam/output/pacman-contribution-graph-dark.svg?v=3" />
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Syfrsam/Syfrsam/output/pacman-contribution-graph.svg?v=3" />
