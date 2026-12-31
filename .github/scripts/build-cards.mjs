@@ -2,29 +2,48 @@ import fs from "node:fs";
 import path from "node:path";
 
 const DIST_DIR = path.resolve("dist");
+const GITHUB_USER = process.env.GITHUB_USER || "Syfrsam";
+const GITHUB_TOKEN = process.env.GITHUB_TOKEN || "";
 const WAKATIME_USER = process.env.WAKATIME_USER || "ebf012c7-8b44-47b7-ae1f-c0228ec71f9d";
 const UA =
   "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36";
 
 const CHARSET =
-  "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789 .,:;-%'&/()+·";
+  "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789 .,:;-%'&/()+·#";
 
-const CARDS = [
+const LANG_COLORS = {
+  TypeScript: "#3178c6",
+  JavaScript: "#f1e05a",
+  PHP: "#4F5D95",
+  Blade: "#f7523f",
+  HTML: "#e34c26",
+  CSS: "#663399",
+  SCSS: "#c6538c",
+  Python: "#3572A5",
+  Rust: "#dea584",
+  Go: "#00ADD8",
+  Java: "#b07219",
+  Shell: "#89e051",
+  Vue: "#41b883",
+  Svelte: "#ff3e00",
+  Dart: "#00B4AB",
+  Kotlin: "#A97BFF",
+  Swift: "#F05138",
+  "C++": "#f34b7d",
+  C: "#555555",
+  "C#": "#178600",
+  SQL: "#e38c00",
+  Dockerfile: "#384d54",
+};
+
+const STREAK_CARDS = [
   {
     file: "streak-dark.svg",
-    url: "https://streak-stats.demolab.com?user=Syfrsam&background=09090b&border=27272a&stroke=27272a&ring=b5ff6d&fire=b5ff6d&currStreakLabel=b5ff6d&sideLabels=a1a1aa&currStreakNum=fafafa&sideNums=fafafa&dates=94949e&border_radius=10",
+    url: `https://streak-stats.demolab.com?user=${GITHUB_USER}&background=09090b&border=27272a&stroke=27272a&ring=b5ff6d&fire=b5ff6d&currStreakLabel=b5ff6d&sideLabels=a1a1aa&currStreakNum=fafafa&sideNums=fafafa&dates=94949e&border_radius=10`,
   },
   {
     file: "streak-light.svg",
-    url: "https://streak-stats.demolab.com?user=Syfrsam&background=fafafa&border=e4e4e7&stroke=e4e4e7&ring=65a30d&fire=65a30d&currStreakLabel=3f6212&sideLabels=52525b&currStreakNum=09090b&sideNums=09090b&dates=52525b&border_radius=10",
-  },
-  {
-    file: "langs-dark.svg",
-    url: "https://github-readme-stats.vercel.app/api/top-langs/?username=Syfrsam&layout=compact&bg_color=09090b&border_color=27272a&title_color=b5ff6d&text_color=fafafa&border_radius=10",
-  },
-  {
-    file: "langs-light.svg",
-    url: "https://github-readme-stats.vercel.app/api/top-langs/?username=Syfrsam&layout=compact&bg_color=fafafa&border_color=e4e4e7&title_color=3f6212&text_color=09090b&border_radius=10",
+    url: `https://streak-stats.demolab.com?user=${GITHUB_USER}&background=fafafa&border=e4e4e7&stroke=e4e4e7&ring=65a30d&fire=65a30d&currStreakLabel=3f6212&sideLabels=52525b&currStreakNum=09090b&sideNums=09090b&dates=52525b&border_radius=10`,
   },
 ];
 
@@ -37,17 +56,42 @@ function escapeXml(str) {
     .replace(/'/g, "&apos;");
 }
 
+async function fetchWithRetry(url, options = {}, attempts = 3) {
+  let lastErr;
+  for (let i = 1; i <= attempts; i++) {
+    try {
+      const res = await fetch(url, options);
+      if (res.ok) return res;
+      lastErr = new Error(`HTTP ${res.status} for ${url}`);
+    } catch (err) {
+      lastErr = err;
+    }
+    if (i < attempts) {
+      await new Promise((r) => setTimeout(r, i * 1500));
+    }
+  }
+  throw lastErr;
+}
+
+async function fallbackFromOutputBranch(file) {
+  const url = `https://raw.githubusercontent.com/${GITHUB_USER}/${GITHUB_USER}/output/${file}`;
+  const res = await fetch(url, { headers: { "User-Agent": UA } });
+  if (!res.ok) throw new Error(`Fallback also failed for ${file}: HTTP ${res.status}`);
+  const text = await res.text();
+  if (!text.includes("<svg")) throw new Error(`Fallback payload invalid for ${file}`);
+  fs.writeFileSync(path.join(DIST_DIR, file), text, "utf8");
+  console.warn(`Used previous deployed fallback for ${file}`);
+}
+
 async function fetchJakartaFontCss() {
   const cssUrl = `https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&text=${encodeURIComponent(CHARSET)}`;
-  const cssRes = await fetch(cssUrl, { headers: { "User-Agent": UA } });
-  if (!cssRes.ok) throw new Error(`Failed to fetch Google Fonts CSS: ${cssRes.status}`);
+  const cssRes = await fetchWithRetry(cssUrl, { headers: { "User-Agent": UA } });
   const cssText = await cssRes.text();
 
   const match = cssText.match(/url\((https:\/\/fonts\.gstatic\.com\/[^)]+)\)\s*format\('woff2'\)/);
   if (!match) throw new Error("Could not locate Plus Jakarta Sans WOFF2 URL");
 
-  const fontRes = await fetch(match[1], { headers: { "User-Agent": UA } });
-  if (!fontRes.ok) throw new Error(`Failed to fetch WOFF2 font: ${fontRes.status}`);
+  const fontRes = await fetchWithRetry(match[1], { headers: { "User-Agent": UA } });
   const buf = Buffer.from(await fontRes.arrayBuffer());
   const b64 = buf.toString("base64");
 
@@ -62,6 +106,151 @@ function injectFont(svg, fontCss) {
     return svg.replace("<style>", `<style>${fontCss}\n`);
   }
   return svg.replace(/(<svg[^>]*>)/, `$1<style>${fontCss}</style>`);
+}
+
+async function fetchTopLanguages() {
+  const headers = {
+    "User-Agent": UA,
+    Accept: "application/vnd.github+json",
+  };
+  if (GITHUB_TOKEN) headers.Authorization = `Bearer ${GITHUB_TOKEN}`;
+
+  const reposRes = await fetchWithRetry(
+    `https://api.github.com/users/${encodeURIComponent(GITHUB_USER)}/repos?per_page=100&type=owner`,
+    { headers }
+  );
+  const repos = await reposRes.json();
+  const owned = repos.filter((r) => !r.fork && r.languages_url);
+
+  const totals = new Map();
+  await Promise.all(
+    owned.map(async (repo) => {
+      const langRes = await fetchWithRetry(repo.languages_url, { headers });
+      const langObj = await langRes.json();
+      for (const [name, bytes] of Object.entries(langObj)) {
+        totals.set(name, (totals.get(name) || 0) + Number(bytes || 0));
+      }
+    })
+  );
+
+  const sorted = [...totals.entries()].sort((a, b) => b[1] - a[1]).slice(0, 6);
+  const topSum = sorted.reduce((acc, [, v]) => acc + v, 0);
+  if (topSum <= 0) return [];
+
+  return sorted.map(([name, bytes]) => ({
+    name,
+    percent: (bytes / topSum) * 100,
+    color: LANG_COLORS[name] || "#94a3b8",
+  }));
+}
+
+function renderTopLangsSvg(theme, langs, fontCss) {
+  const isDark = theme === "dark";
+  const p = isDark
+    ? {
+        bg: "#09090b",
+        border: "#27272a",
+        title: "#b5ff6d",
+        text: "#fafafa",
+        muted: "#a1a1aa",
+        track: "#18181b",
+      }
+    : {
+        bg: "#fafafa",
+        border: "#e4e4e7",
+        title: "#3f6212",
+        text: "#09090b",
+        muted: "#52525b",
+        track: "#e4e4e7",
+      };
+
+  const W = 300;
+  const H = 165;
+  const barX = 25;
+  const barY = 50;
+  const barW = 250;
+  const barH = 8;
+
+  let cursor = barX;
+  const barSegments = langs
+    .map((lang, idx) => {
+      const segW =
+        idx === langs.length - 1
+          ? Math.max(0, +(barX + barW - cursor).toFixed(2))
+          : +((lang.percent / 100) * barW).toFixed(2);
+      const rect = `<rect x="${cursor.toFixed(2)}" y="${barY}" width="${segW}" height="${barH}" fill="${lang.color}" />`;
+      cursor += segW;
+      return rect;
+    })
+    .join("");
+
+  const legendItems = langs
+    .map((lang, idx) => {
+      const col = idx < 3 ? 0 : 1;
+      const row = idx % 3;
+      const x = col === 0 ? 25 : 160;
+      const y = 84 + row * 25;
+      const label = escapeXml(`${lang.name} ${lang.percent.toFixed(2)}%`);
+      return `<g transform="translate(${x}, ${y})">
+    <circle cx="5" cy="-3.5" r="4.5" fill="${lang.color}" />
+    <text x="15" y="0" fill="${p.text}" font-size="11" font-weight="500">${label}</text>
+  </g>`;
+    })
+    .join("\n  ");
+
+  return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Most Used Languages for ${GITHUB_USER}">
+  <style>${fontCss}</style>
+  <defs>
+    <clipPath id="lang-bar-clip">
+      <rect x="${barX}" y="${barY}" width="${barW}" height="${barH}" rx="4" />
+    </clipPath>
+  </defs>
+  <rect x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" rx="10" fill="${p.bg}" stroke="${p.border}" />
+  <text x="25" y="34" fill="${p.title}" font-size="17" font-weight="600">Most Used Languages</text>
+  <rect x="${barX}" y="${barY}" width="${barW}" height="${barH}" rx="4" fill="${p.track}" />
+  <g clip-path="url(#lang-bar-clip)">${barSegments}</g>
+  ${legendItems}
+</svg>
+`;
+}
+
+async function generateTopLangsCards(fontCss) {
+  try {
+    const langs = await fetchTopLanguages();
+    if (langs.length === 0) throw new Error("No languages returned from GitHub API");
+    const darkSvg = renderTopLangsSvg("dark", langs, fontCss);
+    const lightSvg = renderTopLangsSvg("light", langs, fontCss);
+    fs.writeFileSync(path.join(DIST_DIR, "langs-dark.svg"), darkSvg, "utf8");
+    fs.writeFileSync(path.join(DIST_DIR, "langs-light.svg"), lightSvg, "utf8");
+    console.log(`Generated langs-dark.svg (${darkSvg.length} bytes) from GitHub API`);
+    console.log(`Generated langs-light.svg (${lightSvg.length} bytes) from GitHub API`);
+  } catch (err) {
+    console.warn(`Top languages generation failed (${err.message}), trying fallback...`);
+    await Promise.all([
+      fallbackFromOutputBranch("langs-dark.svg"),
+      fallbackFromOutputBranch("langs-light.svg"),
+    ]);
+  }
+}
+
+async function generateStreakCards(fontCss) {
+  await Promise.all(
+    STREAK_CARDS.map(async ({ file, url }) => {
+      try {
+        const res = await fetchWithRetry(url, { headers: { "User-Agent": UA } });
+        const raw = await res.text();
+        if (!raw.includes("<svg") || raw.includes("Something went wrong")) {
+          throw new Error(`Invalid SVG payload for ${file}`);
+        }
+        const patched = injectFont(raw, fontCss);
+        fs.writeFileSync(path.join(DIST_DIR, file), patched, "utf8");
+        console.log(`Generated ${file} (${patched.length} bytes)`);
+      } catch (err) {
+        console.warn(`Streak generation failed for ${file} (${err.message}), trying fallback...`);
+        await fallbackFromOutputBranch(file);
+      }
+    })
+  );
 }
 
 function renderWakaTimeSvg(theme, data, fontCss) {
@@ -158,19 +347,26 @@ function renderWakaTimeSvg(theme, data, fontCss) {
 }
 
 async function generateWakaTimeCards(fontCss) {
-  const url = `https://wakatime.com/api/v1/users/${encodeURIComponent(WAKATIME_USER)}/stats/last_7_days`;
-  const res = await fetch(url, { headers: { "User-Agent": UA } });
-  if (!res.ok) throw new Error(`Failed to fetch WakaTime stats: HTTP ${res.status}`);
-  const json = await res.json();
-  const data = json?.data || {};
+  try {
+    const url = `https://wakatime.com/api/v1/users/${encodeURIComponent(WAKATIME_USER)}/stats/last_7_days`;
+    const res = await fetchWithRetry(url, { headers: { "User-Agent": UA } });
+    const json = await res.json();
+    const data = json?.data || {};
 
-  const darkSvg = renderWakaTimeSvg("dark", data, fontCss);
-  const lightSvg = renderWakaTimeSvg("light", data, fontCss);
+    const darkSvg = renderWakaTimeSvg("dark", data, fontCss);
+    const lightSvg = renderWakaTimeSvg("light", data, fontCss);
 
-  fs.writeFileSync(path.join(DIST_DIR, "wakatime-dark.svg"), darkSvg, "utf8");
-  fs.writeFileSync(path.join(DIST_DIR, "wakatime-light.svg"), lightSvg, "utf8");
-  console.log(`Generated wakatime-dark.svg (${darkSvg.length} bytes)`);
-  console.log(`Generated wakatime-light.svg (${lightSvg.length} bytes)`);
+    fs.writeFileSync(path.join(DIST_DIR, "wakatime-dark.svg"), darkSvg, "utf8");
+    fs.writeFileSync(path.join(DIST_DIR, "wakatime-light.svg"), lightSvg, "utf8");
+    console.log(`Generated wakatime-dark.svg (${darkSvg.length} bytes)`);
+    console.log(`Generated wakatime-light.svg (${lightSvg.length} bytes)`);
+  } catch (err) {
+    console.warn(`WakaTime generation failed (${err.message}), trying fallback...`);
+    await Promise.all([
+      fallbackFromOutputBranch("wakatime-dark.svg"),
+      fallbackFromOutputBranch("wakatime-light.svg"),
+    ]);
+  }
 }
 
 async function main() {
@@ -178,18 +374,8 @@ async function main() {
   const fontCss = await fetchJakartaFontCss();
 
   await Promise.all([
-    ...CARDS.map(async ({ file, url }) => {
-      const res = await fetch(url, { headers: { "User-Agent": UA } });
-      if (!res.ok) throw new Error(`Failed to fetch ${file}: HTTP ${res.status}`);
-      const raw = await res.text();
-      if (!raw.includes("<svg") || raw.includes("Something went wrong")) {
-        throw new Error(`Invalid SVG payload for ${file}`);
-      }
-      const patched = injectFont(raw, fontCss);
-      const outPath = path.join(DIST_DIR, file);
-      fs.writeFileSync(outPath, patched, "utf8");
-      console.log(`Generated ${file} (${patched.length} bytes)`);
-    }),
+    generateStreakCards(fontCss),
+    generateTopLangsCards(fontCss),
     generateWakaTimeCards(fontCss),
   ]);
 }
